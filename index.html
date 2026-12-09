@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>games</title>
+<link rel="stylesheet" href="y2k.css">
+<script src="y2k.js" defer></script>
+<style>
+  * { box-sizing: border-box; }
+  .page { max-width: 1240px; margin: 16px auto; padding: 0 16px; }
+  .head { padding-bottom: 0; }
+  .head .platforms { margin: 14px 0 12px; }
+  .platforms small { font-size: inherit; font-weight: normal; color: var(--mute); }
+  .shelf-count { margin-left: auto; }
+  .search { max-width: none; flex-wrap: wrap; gap: 8px; padding: 10px 16px 12px; border-top: 1px solid var(--silver); font-size: 12px; }
+  .search .y2k-input { min-width: 200px; max-width: 520px; }
+  .now { display: flex; gap: 18px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--silver); cursor: pointer; }
+  .now[hidden] { display: none; }
+  .now-art { width: 180px; flex: none; padding: 10px; background: #ffffff; border: 1px solid var(--silver-lo); }
+  .now-text { display: grid; gap: 2px; font-size: 12px; color: var(--mute); }
+  .now-text b { font: bold 11px Tahoma, Verdana, sans-serif; color: var(--deep); letter-spacing: .08em; }
+  .now-title { font: bold 18px/1.2 var(--y2k-font-head); color: var(--ink); }
+  .grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .grid .y2k-card { width: auto; }
+  .media { aspect-ratio: 1; display: grid; place-items: center; padding: 12px; background: #ffffff; border: 1px solid var(--silver-lo); overflow: hidden; }
+  .empty { display: none; margin: 30px auto; padding: 14px 18px; text-align: center; color: var(--deep); font-style: italic; }
+  .empty.on { display: block; }
+  .foot { margin: 16px 0 24px; }
+  svg.line { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--deep); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    svg.line .thin { stroke-width: 1.4; }
+    svg.line .solid { fill: #ffffff; }
+    svg.line .accent { stroke: var(--hot); }
+    svg.line text { fill: none; stroke: var(--deep); stroke-width: 1.2; font-family: "Arial Black", "Arial Bold", sans-serif; text-anchor: middle; }
+    svg.line text.fill { fill: var(--deep); stroke: none; }
+    svg.line text.tag { fill: var(--deep); stroke: none; font: bold 11px Tahoma, Verdana, sans-serif; text-anchor: start; }
+    svg.line.cart { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+    svg.line .slide { transition: transform .6s cubic-bezier(.3, 1.2, .5, 1); }
+    svg.line .spin { transform-box: fill-box; transform-origin: center; }
+    .art-host:is(:hover, :focus-within, .on) svg.line.cart { transform: translateY(-8%) rotate(-2deg); }
+    .art-host:is(:hover, :focus-within, .on) svg.line .slide { transform: translateX(60px); }
+    .art-host:is(:hover, :focus-within, .on) svg.line .spin { animation: art-spin 2.4s linear infinite; }
+    @keyframes art-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .art-host svg.line .spin { animation: none !important; } }
+</style>
+</head>
+<body class="y2k-sky">
+<div class="page">
+  <div class="y2k-window">
+    <div class="y2k-titlebar"><span class="y2k-titlebar-title">games.siena.codes</span><span class="y2k-winbtns" aria-hidden="true"><span class="y2k-winbtn">_</span><span class="y2k-winbtn">&#9633;</span><span class="y2k-winbtn">&times;</span></span></div>
+    <div class="y2k-masthead head">
+      <div class="y2k-logo-row">
+        <h1 class="y2k-wordmark">games</h1>
+        <p class="y2k-tagline">every cartridge, disc and download I own, on one shelf</p>
+        <div class="y2k-lcd shelf-count">072<small>ON THE SHELF</small></div>
+      </div>
+      <fieldset class="y2k-radios platforms" aria-label="Filter by platform"><label class="y2k-radio"><input type="radio" name="platform" value="all" checked><span>All <small>72</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="gb"><span>Game Boy <small>3</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="gbc"><span>Game Boy Color <small>8</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="n64"><span>N64 <small>1</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="gba"><span>GBA <small>45</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="gamecube"><span>GameCube <small>1</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="xbox"><span>Xbox <small>2</small></span></label><label class="y2k-radio"><input type="radio" name="platform" value="xbox360"><span>Xbox 360 <small>12</small></span></label></fieldset>
+    </div>
+    <form class="y2k-search-row search" role="search" onsubmit="return false">
+      <label for="q"><b>Search the shelf:</b></label>
+      <input class="y2k-input" id="q" type="search" placeholder="try a title or a platform" autocomplete="off">
+      <button type="button" class="y2k-btn" id="clear">Clear</button>
+      <span class="y2k-search-hits" id="hits"></span>
+    </form>
+    <div class="now art-host" id="now" title="Click for another" hidden>
+      <div class="now-art" id="now-art"></div>
+      <div class="now-text"><b><span class="y2k-led"></span>NOW PLAYING</b><span class="now-title" id="now-title"></span><span id="now-meta"></span><span class="y2k-hint">picks another every three minutes, or click</span></div>
+    </div>
+  </div>
+  <ul class="grid">
+  <li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Assassin&#39;s Creed" data-label="Xbox 360" data-year="2007" data-format="physical" data-text="assassin&#39;s creed xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Assassin&#39;s Creed, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/assassins-creed-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Assassin&#39;s Creed">Assassin&#39;s Creed</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2007</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Assassin&#39;s Creed II" data-label="Xbox 360" data-year="2009" data-format="physical" data-text="assassin&#39;s creed ii xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Assassin&#39;s Creed II, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/assassins-creed-ii-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Assassin&#39;s Creed II">Assassin&#39;s Creed II</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2009</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Assassin&#39;s Creed III" data-label="Xbox 360" data-year="2012" data-format="physical" data-text="assassin&#39;s creed iii xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Assassin&#39;s Creed III, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/assassins-creed-iii-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Assassin&#39;s Creed III">Assassin&#39;s Creed III</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2012</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Assassin&#39;s Creed: Brotherhood" data-label="Xbox 360" data-year="2010" data-format="physical" data-text="assassin&#39;s creed: brotherhood xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Assassin&#39;s Creed: Brotherhood, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/assassins-creed-brotherhood-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Assassin&#39;s Creed: Brotherhood">Assassin&#39;s Creed: Brotherhood</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2010</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Assassin&#39;s Creed: Revelations" data-label="Xbox 360" data-year="2011" data-format="physical" data-text="assassin&#39;s creed: revelations xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Assassin&#39;s Creed: Revelations, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/assassins-creed-revelations-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Assassin&#39;s Creed: Revelations">Assassin&#39;s Creed: Revelations</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2011</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="BioShock" data-label="Xbox 360" data-year="2007" data-format="physical" data-text="bioshock xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="BioShock, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/bioshock-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="BioShock">BioShock</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2007</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="BioShock 2" data-label="Xbox 360" data-year="2010" data-format="physical" data-text="bioshock 2 xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="BioShock 2, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/bioshock-2-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="BioShock 2">BioShock 2</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2010</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="BioShock Infinite" data-label="Xbox 360" data-year="2013" data-format="physical" data-text="bioshock infinite xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="BioShock Infinite, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/bioshock-infinite-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="BioShock Infinite">BioShock Infinite</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2013</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Crash Bandicoot Fusion" data-label="GBA" data-year="2004" data-format="digital" data-text="crash bandicoot fusion gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Crash Bandicoot Fusion, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/crash-bandicoot-fusion-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Crash Bandicoot Fusion">Crash Bandicoot Fusion</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Digimon Battle Spirit" data-label="GBA" data-year="2003" data-format="digital" data-text="digimon battle spirit gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Digimon Battle Spirit, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/digimon-battle-spirit-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Digimon Battle Spirit">Digimon Battle Spirit</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Dogz" data-label="GBA" data-year="2004" data-format="digital" data-text="dogz gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Dogz, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/dogz-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Dogz">Dogz</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Dogz 2" data-label="GBA" data-year="2007" data-format="digital" data-text="dogz 2 gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Dogz 2, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/dogz-2-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Dogz 2">Dogz 2</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2007</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Final Fantasy VI Advance" data-label="GBA" data-year="2006" data-format="digital" data-text="final fantasy vi advance gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Final Fantasy VI Advance, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/final-fantasy-vi-advance-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Final Fantasy VI Advance">Final Fantasy VI Advance</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2006</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Finding Nemo" data-label="GBA" data-year="2003" data-format="digital" data-text="finding nemo gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Finding Nemo, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/finding-nemo-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Finding Nemo">Finding Nemo</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox" data-title="Halo 2" data-label="Xbox" data-year="2004" data-format="physical" data-text="halo 2 xbox">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Halo 2, physical Xbox copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 32H180"/><rect class="thin" x="32" y="18" width="8" height="8" rx="1"/><path class="thin" d="M46 22H76"/><circle class="accent" cx="168" cy="22" r="5"/><image href="covers/halo-2-xbox.jpg" x="24" y="32" width="156" height="216" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="32" width="156" height="216"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Halo 2">Halo 2</span>
+    <span class="y2k-card-artist">Xbox</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Halo 3" data-label="Xbox 360" data-year="2007" data-format="physical" data-text="halo 3 xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Halo 3, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/halo-3-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Halo 3">Halo 3</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2007</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Halo 3: ODST" data-label="Xbox 360" data-year="2009" data-format="physical" data-text="halo 3: odst xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Halo 3: ODST, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/halo-3-odst-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Halo 3: ODST">Halo 3: ODST</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2009</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Halo 4" data-label="Xbox 360" data-year="2012" data-format="physical" data-text="halo 4 xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Halo 4, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/halo-4-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Halo 4">Halo 4</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2012</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox" data-title="Halo: Combat Evolved" data-label="Xbox" data-year="2001" data-format="physical" data-text="halo: combat evolved xbox">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Halo: Combat Evolved, physical Xbox copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 32H180"/><rect class="thin" x="32" y="18" width="8" height="8" rx="1"/><path class="thin" d="M46 22H76"/><circle class="accent" cx="168" cy="22" r="5"/><image href="covers/halo-combat-evolved-xbox.jpg" x="24" y="32" width="156" height="216" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="32" width="156" height="216"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Halo: Combat Evolved">Halo: Combat Evolved</span>
+    <span class="y2k-card-artist">Xbox</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="xbox360" data-title="Halo: Reach" data-label="Xbox 360" data-year="2010" data-format="physical" data-text="halo: reach xbox 360">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Halo: Reach, physical Xbox 360 copy"><g class="slide"><g class="spin"><circle class="solid" cx="140" cy="130" r="80"/><circle class="thin" cx="140" cy="130" r="75"/><circle cx="140" cy="130" r="22"/><circle class="thin" cx="140" cy="130" r="14"/><circle cx="140" cy="130" r="7.5"/><path class="accent" d="M92.2 162.2A57.6 57.6 0 0 1 82.4 130.0"/><path class="thin" d="M167.2 82.9A54.4 54.4 0 0 1 187.1 102.8"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 36H180"/><circle class="accent" cx="38" cy="24" r="6"/><circle class="thin" cx="38" cy="24" r="2.5"/><path class="thin" d="M50 21H84M50 27H72"/><image href="covers/halo-reach-xbox360.jpg" x="24" y="36" width="156" height="212" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="36" width="156" height="212"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Halo: Reach">Halo: Reach</span>
+    <span class="y2k-card-artist">Xbox 360</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2010</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Hamtaro: Ham-Ham Heartbreak" data-label="GBA" data-year="2002" data-format="digital" data-text="hamtaro: ham-ham heartbreak gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Hamtaro: Ham-Ham Heartbreak, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/hamtaro-ham-ham-heartbreak-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Hamtaro: Ham-Ham Heartbreak">Hamtaro: Ham-Ham Heartbreak</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Hamtaro: Rainbow Rescue" data-label="GBA" data-year="2003" data-format="digital" data-text="hamtaro: rainbow rescue gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Hamtaro: Rainbow Rescue, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/hamtaro-rainbow-rescue-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Hamtaro: Rainbow Rescue">Hamtaro: Rainbow Rescue</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Harvest Moon 2 GBC" data-label="Game Boy Color" data-year="1999" data-format="digital" data-text="harvest moon 2 gbc game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Harvest Moon 2 GBC, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/harvest-moon-2-gbc-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Harvest Moon 2 GBC">Harvest Moon 2 GBC</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1999</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Harvest Moon GBC" data-label="Game Boy Color" data-year="1999" data-format="digital" data-text="harvest moon gbc game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Harvest Moon GBC, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/harvest-moon-gbc-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Harvest Moon GBC">Harvest Moon GBC</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1999</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Harvest Moon: Friends of Mineral Town" data-label="GBA" data-year="2003" data-format="digital" data-text="harvest moon: friends of mineral town gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Harvest Moon: Friends of Mineral Town, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/harvest-moon-friends-of-mineral-town-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Harvest Moon: Friends of Mineral Town">Harvest Moon: Friends of Mineral Town</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Harvest Moon: More Friends of Mineral Town" data-label="GBA" data-year="2003" data-format="digital" data-text="harvest moon: more friends of mineral town gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Harvest Moon: More Friends of Mineral Town, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/harvest-moon-more-friends-of-mineral-town-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Harvest Moon: More Friends of Mineral Town">Harvest Moon: More Friends of Mineral Town</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Kim Possible: Revenge of Monkey Fist" data-label="GBA" data-year="2002" data-format="digital" data-text="kim possible: revenge of monkey fist gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Kim Possible: Revenge of Monkey Fist, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/kim-possible-revenge-of-monkey-fist-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Kim Possible: Revenge of Monkey Fist">Kim Possible: Revenge of Monkey Fist</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Kingdom Hearts: Chain of Memories" data-label="GBA" data-year="2004" data-format="digital" data-text="kingdom hearts: chain of memories gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Kingdom Hearts: Chain of Memories, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/kingdom-hearts-chain-of-memories-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Kingdom Hearts: Chain of Memories">Kingdom Hearts: Chain of Memories</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="The Legend of Spyro: A New Beginning" data-label="GBA" data-year="2006" data-format="digital" data-text="the legend of spyro: a new beginning gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="The Legend of Spyro: A New Beginning, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/the-legend-of-spyro-a-new-beginning-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="The Legend of Spyro: A New Beginning">The Legend of Spyro: A New Beginning</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2006</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="The Legend of Zelda: A Link to the Past &amp; Four Swords" data-label="GBA" data-year="2002" data-format="digital" data-text="the legend of zelda: a link to the past &amp; four swords gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="The Legend of Zelda: A Link to the Past &amp; Four Swords, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/the-legend-of-zelda-a-link-to-the-past-and-four-swords-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="The Legend of Zelda: A Link to the Past &amp; Four Swords">The Legend of Zelda: A Link to the Past &amp; Four Swords</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="The Legend of Zelda: The Minish Cap" data-label="GBA" data-year="2004" data-format="digital" data-text="the legend of zelda: the minish cap gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="The Legend of Zelda: The Minish Cap, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/the-legend-of-zelda-the-minish-cap-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="The Legend of Zelda: The Minish Cap">The Legend of Zelda: The Minish Cap</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Lilo &amp; Stitch 2" data-label="GBA" data-year="2004" data-format="digital" data-text="lilo &amp; stitch 2 gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Lilo &amp; Stitch 2, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/lilo-and-stitch-2-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Lilo &amp; Stitch 2">Lilo &amp; Stitch 2</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Love Hina Advance: Shukufuku no Kane wa Harukana" data-label="GBA" data-year="2001" data-format="digital" data-text="love hina advance: shukufuku no kane wa harukana gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Love Hina Advance: Shukufuku no Kane wa Harukana, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><text class="fill" x="100.0" y="51.6" font-size="12">LOVE HINA</text><text class="fill" x="100.0" y="65.4" font-size="12">ADVANCE:</text><text class="fill" x="100.0" y="79.2" font-size="12">SHUKUFUKU NO</text><text class="fill" x="100.0" y="93.0" font-size="12">KANE WA HARUKANA</text><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Love Hina Advance: Shukufuku no Kane wa Harukana">Love Hina Advance: Shukufuku no Kane wa Harukana</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Mary-Kate and Ashley: Get a Clue!" data-label="Game Boy Color" data-year="2000" data-format="digital" data-text="mary-kate and ashley: get a clue! game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Mary-Kate and Ashley: Get a Clue!, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/mary-kate-and-ashley-get-a-clue-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Mary-Kate and Ashley: Get a Clue!">Mary-Kate and Ashley: Get a Clue!</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2000</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Medal of Honor: Underground" data-label="GBA" data-year="2002" data-format="digital" data-text="medal of honor: underground gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Medal of Honor: Underground, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/medal-of-honor-underground-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Medal of Honor: Underground">Medal of Honor: Underground</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Microsoft: The Best of Entertainment Pack" data-label="Game Boy Color" data-year="2001" data-format="digital" data-text="microsoft: the best of entertainment pack game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Microsoft: The Best of Entertainment Pack, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/microsoft-the-best-of-entertainment-pack-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Microsoft: The Best of Entertainment Pack">Microsoft: The Best of Entertainment Pack</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="MotoGP" data-label="GBA" data-year="2002" data-format="digital" data-text="motogp gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="MotoGP, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/motogp-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="MotoGP">MotoGP</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Namco Museum: 50th Anniversary" data-label="GBA" data-year="2005" data-format="digital" data-text="namco museum: 50th anniversary gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Namco Museum: 50th Anniversary, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/namco-museum-50th-anniversary-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Namco Museum: 50th Anniversary">Namco Museum: 50th Anniversary</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2005</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Nancy Drew: Message in a Haunted Mansion" data-label="GBA" data-year="2001" data-format="digital" data-text="nancy drew: message in a haunted mansion gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Nancy Drew: Message in a Haunted Mansion, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/nancy-drew-message-in-a-haunted-mansion-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Nancy Drew: Message in a Haunted Mansion">Nancy Drew: Message in a Haunted Mansion</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pac-Man World 2" data-label="GBA" data-year="2005" data-format="digital" data-text="pac-man world 2 gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pac-Man World 2, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pac-man-world-2-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pac-Man World 2">Pac-Man World 2</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2005</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gb" data-title="Pokémon Blue" data-label="Game Boy" data-year="1996" data-format="digital" data-text="pokémon blue game boy">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Blue, digital Game Boy copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GB &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-blue-gb-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Blue">Pokémon Blue</span>
+    <span class="y2k-card-artist">Game Boy</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1996</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Pokémon Crystal" data-label="Game Boy Color" data-year="2000" data-format="digital" data-text="pokémon crystal game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Crystal, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-crystal-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Crystal">Pokémon Crystal</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2000</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pokémon Emerald" data-label="GBA" data-year="2004" data-format="digital" data-text="pokémon emerald gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Emerald, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-emerald-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Emerald">Pokémon Emerald</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pokémon FireRed" data-label="GBA" data-year="2004" data-format="digital" data-text="pokémon firered gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon FireRed, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-firered-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon FireRed">Pokémon FireRed</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Pokémon Gold" data-label="Game Boy Color" data-year="1999" data-format="digital" data-text="pokémon gold game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Gold, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-gold-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Gold">Pokémon Gold</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1999</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pokémon LeafGreen" data-label="GBA" data-year="2004" data-format="digital" data-text="pokémon leafgreen gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon LeafGreen, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-leafgreen-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon LeafGreen">Pokémon LeafGreen</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pokémon Mystery Dungeon: Red Rescue Team" data-label="GBA" data-year="2005" data-format="digital" data-text="pokémon mystery dungeon: red rescue team gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Mystery Dungeon: Red Rescue Team, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-mystery-dungeon-red-rescue-team-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Mystery Dungeon: Red Rescue Team">Pokémon Mystery Dungeon: Red Rescue Team</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2005</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gb" data-title="Pokémon Red" data-label="Game Boy" data-year="1996" data-format="digital" data-text="pokémon red game boy">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Red, digital Game Boy copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GB &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-red-gb-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Red">Pokémon Red</span>
+    <span class="y2k-card-artist">Game Boy</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1996</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pokémon Ruby" data-label="GBA" data-year="2002" data-format="digital" data-text="pokémon ruby gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Ruby, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-ruby-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Ruby">Pokémon Ruby</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Pokémon Sapphire" data-label="GBA" data-year="2002" data-format="digital" data-text="pokémon sapphire gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Sapphire, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-sapphire-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Sapphire">Pokémon Sapphire</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Pokémon Silver" data-label="Game Boy Color" data-year="1999" data-format="digital" data-text="pokémon silver game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Silver, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-silver-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Silver">Pokémon Silver</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1999</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gb" data-title="Pokémon Yellow" data-label="Game Boy" data-year="1998" data-format="digital" data-text="pokémon yellow game boy">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Pokémon Yellow, digital Game Boy copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GB &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/pokemon-yellow-gb-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Pokémon Yellow">Pokémon Yellow</span>
+    <span class="y2k-card-artist">Game Boy</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1998</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Rugrats Go Wild" data-label="GBA" data-year="2003" data-format="digital" data-text="rugrats go wild gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Rugrats Go Wild, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/rugrats-go-wild-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Rugrats Go Wild">Rugrats Go Wild</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="The Sims Bustin&#39; Out" data-label="GBA" data-year="2003" data-format="digital" data-text="the sims bustin&#39; out gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="The Sims Bustin&#39; Out, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/the-sims-bustin-out-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="The Sims Bustin&#39; Out">The Sims Bustin&#39; Out</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="SpongeBob SquarePants: Battle for Bikini Bottom" data-label="GBA" data-year="2003" data-format="digital" data-text="spongebob squarepants: battle for bikini bottom gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="SpongeBob SquarePants: Battle for Bikini Bottom, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spongebob-squarepants-battle-for-bikini-bottom-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="SpongeBob SquarePants: Battle for Bikini Bottom">SpongeBob SquarePants: Battle for Bikini Bottom</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Spyro 2: Season of Flame" data-label="GBA" data-year="2002" data-format="digital" data-text="spyro 2: season of flame gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Spyro 2: Season of Flame, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spyro-2-season-of-flame-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Spyro 2: Season of Flame">Spyro 2: Season of Flame</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Spyro Adventure" data-label="GBA" data-year="2003" data-format="digital" data-text="spyro adventure gba europe">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Spyro Adventure, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spyro-adventure-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Spyro Adventure">Spyro Adventure</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    <span class="y2k-card-note">Europe</span>
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Spyro Fusion" data-label="GBA" data-year="2004" data-format="digital" data-text="spyro fusion gba europe">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Spyro Fusion, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spyro-fusion-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Spyro Fusion">Spyro Fusion</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    <span class="y2k-card-note">Europe</span>
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Spyro Orange: The Cortex Conspiracy" data-label="GBA" data-year="2004" data-format="digital" data-text="spyro orange: the cortex conspiracy gba us">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Spyro Orange: The Cortex Conspiracy, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spyro-orange-the-cortex-conspiracy-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Spyro Orange: The Cortex Conspiracy">Spyro Orange: The Cortex Conspiracy</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    <span class="y2k-card-note">US</span>
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Spyro: Attack of the Rhynocs" data-label="GBA" data-year="2003" data-format="digital" data-text="spyro: attack of the rhynocs gba us">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Spyro: Attack of the Rhynocs, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spyro-attack-of-the-rhynocs-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Spyro: Attack of the Rhynocs">Spyro: Attack of the Rhynocs</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    <span class="y2k-card-note">US</span>
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Spyro: Season of Ice" data-label="GBA" data-year="2001" data-format="digital" data-text="spyro: season of ice gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Spyro: Season of Ice, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/spyro-season-of-ice-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Spyro: Season of Ice">Spyro: Season of Ice</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="n64" data-title="Super Mario 64" data-label="N64" data-year="1996" data-format="physical" data-text="super mario 64 n64">
+  <div class="media"><svg class="line cart" viewBox="0 0 232 152" role="img" aria-label="Super Mario 64, physical N64 copy"><path d="M12 4H220Q228 4 228 12V110L218 118V148H14V118L4 110V12Q4 4 12 4Z"/><path d="M4 15H228"/><path class="thin" d="M40 9.5H192M10 34V96M14 34V96M218 34V96M222 34V96"/><rect x="21" y="20" width="190" height="88" rx="5"/><rect class="thin" x="26" y="25" width="180" height="78" rx="3"/><image href="covers/super-mario-64-n64.jpg" x="26" y="25" width="180" height="78" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="26" y="25" width="180" height="78"/><path d="M102 126l14 9 14-9"/><path class="thin" d="M14 141H218"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Super Mario 64">Super Mario 64</span>
+    <span class="y2k-card-artist">N64</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">1996</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Super Mario Advance 2: Super Mario World" data-label="GBA" data-year="2001" data-format="digital" data-text="super mario advance 2: super mario world gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Super Mario Advance 2: Super Mario World, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/super-mario-advance-2-super-mario-world-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Super Mario Advance 2: Super Mario World">Super Mario Advance 2: Super Mario World</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Super Mario Advance 3: Yoshi&#39;s Island + Mario Brothers" data-label="GBA" data-year="2002" data-format="digital" data-text="super mario advance 3: yoshi&#39;s island + mario brothers gba japan">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Super Mario Advance 3: Yoshi&#39;s Island + Mario Brothers, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/super-mario-advance-3-yoshis-island-mario-brothers-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Super Mario Advance 3: Yoshi&#39;s Island + Mario Brothers">Super Mario Advance 3: Yoshi&#39;s Island + Mario Brothers</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    <span class="y2k-card-note">Japan</span>
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Super Mario Advance 4: Super Mario Bros. 3" data-label="GBA" data-year="2003" data-format="digital" data-text="super mario advance 4: super mario bros. 3 gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Super Mario Advance 4: Super Mario Bros. 3, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/super-mario-advance-4-super-mario-bros-3-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Super Mario Advance 4: Super Mario Bros. 3">Super Mario Advance 4: Super Mario Bros. 3</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2003</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gamecube" data-title="Super Mario Sunshine" data-label="GameCube" data-year="2002" data-format="physical" data-text="super mario sunshine gamecube">
+  <div class="media"><svg class="line" viewBox="0 0 300 260" role="img" aria-label="Super Mario Sunshine, physical GameCube copy"><g class="slide"><g class="spin"><circle class="solid" cx="162" cy="130" r="53"/><circle class="thin" cx="162" cy="130" r="49"/><circle cx="162" cy="130" r="18"/><circle class="thin" cx="162" cy="130" r="11"/><circle cx="162" cy="130" r="5"/><path class="accent" d="M130.4 151.3A38.2 38.2 0 0 1 123.8 130.0"/><path class="thin" d="M180.0 98.8A36.0 36.0 0 0 1 193.2 112.0"/></g></g><rect class="solid" x="8" y="6" width="180" height="248" rx="6"/><path class="thin" d="M14 14V246M18 14V246"/><rect x="24" y="12" width="156" height="236" rx="2"/><path d="M24 38H180"/><rect class="thin" x="78" y="19" width="12" height="12" rx="2"/><path class="thin" d="M96 22H126M96 28H120"/><image href="covers/super-mario-sunshine-gamecube.jpg" x="24" y="38" width="156" height="210" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="24" y="38" width="156" height="210"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Super Mario Sunshine">Super Mario Sunshine</span>
+    <span class="y2k-card-artist">GameCube</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Super Monkey Ball Jr." data-label="GBA" data-year="2002" data-format="digital" data-text="super monkey ball jr. gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Super Monkey Ball Jr., digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/super-monkey-ball-jr-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Super Monkey Ball Jr.">Super Monkey Ball Jr.</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gbc" data-title="Toy Story 2" data-label="Game Boy Color" data-year="1999" data-format="digital" data-text="toy story 2 game boy color">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Toy Story 2, digital Game Boy Color copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBC &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/toy-story-2-gbc-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMin slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Toy Story 2">Toy Story 2</span>
+    <span class="y2k-card-artist">Game Boy Color</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">1999</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Wario Land 4" data-label="GBA" data-year="2001" data-format="digital" data-text="wario land 4 gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Wario Land 4, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/wario-land-4-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Wario Land 4">Wario Land 4</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2001</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Yoshi&#39;s Island: Super Mario Advance 3" data-label="GBA" data-year="2002" data-format="physical" data-text="yoshi&#39;s island: super mario advance 3 gba">
+  <div class="media"><svg class="line cart" viewBox="0 0 160 104" role="img" aria-label="Yoshi&#39;s Island: Super Mario Advance 3, physical GBA copy"><path d="M10 4H150Q156 4 156 10V100H10V94H4V10Q4 4 10 4Z"/><path d="M4 20H156"/><path class="thin" d="M30 12Q80 7 130 12"/><rect x="18" y="26" width="124" height="66" rx="4"/><image href="covers/yoshis-island-super-mario-advance-3-gba.jpg" x="18" y="26" width="124" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="18" y="26" width="124" height="66"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Yoshi&#39;s Island: Super Mario Advance 3">Yoshi&#39;s Island: Super Mario Advance 3</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-butter">Physical</span><span class="y2k-card-year">2002</span></span>
+    
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Yoshi&#39;s Island: Super Mario Advance 3" data-label="GBA" data-year="2002" data-format="digital" data-text="yoshi&#39;s island: super mario advance 3 gba us">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Yoshi&#39;s Island: Super Mario Advance 3, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/yoshis-island-super-mario-advance-3-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Yoshi&#39;s Island: Super Mario Advance 3">Yoshi&#39;s Island: Super Mario Advance 3</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2002</span></span>
+    <span class="y2k-card-note">US</span>
+  </div>
+</li>
+<li class="y2k-card game art-host" tabindex="0" data-platform="gba" data-title="Yoshi&#39;s Universal Gravitation" data-label="GBA" data-year="2004" data-format="digital" data-text="yoshi&#39;s universal gravitation gba">
+  <div class="media"><svg class="line" viewBox="0 0 200 150" role="img" aria-label="Yoshi&#39;s Universal Gravitation, digital GBA copy"><rect class="solid" x="8" y="8" width="184" height="134" rx="6"/><path d="M8 30H192"/><text class="tag" x="18" y="23">GBA &#183; DIGITAL</text><rect class="thin" x="156" y="13" width="12" height="12" rx="2"/><rect class="thin" x="172" y="13" width="12" height="12" rx="2"/><path class="thin" d="M175 16l6 6M181 16l-6 6"/><image href="covers/yoshis-universal-gravitation-gba-digital.jpg" x="20" y="36" width="160" height="66" preserveAspectRatio="xMidYMid slice"/><rect class="thin" x="20" y="36" width="160" height="66"/><rect x="20" y="112" width="160" height="16" rx="8"/><path class="accent" stroke-width="7" d="M28 120H172"/></svg></div>
+  <div class="y2k-card-meta">
+    <span class="y2k-card-title" title="Yoshi&#39;s Universal Gravitation">Yoshi&#39;s Universal Gravitation</span>
+    <span class="y2k-card-artist">GBA</span>
+    <span class="y2k-card-line"><span class="y2k-badge y2k-badge-lime">Digital</span><span class="y2k-card-year">2004</span></span>
+    
+  </div>
+</li>
+
+  </ul>
+  <p class="empty y2k-bevel" id="empty">Nothing on the shelf matches that search. Keep playing.</p>
+  <footer class="y2k-footer foot">
+    <span>72 on the shelf &middot; 17 physical &middot; 55 digital</span>
+    <span>updated 12.08.2026 &middot; <a href="games.json">games.json</a> &middot; <a href="https://siena.codes">siena.codes</a></span>
+    <span class="y2k-footer-notice">Cover art is the original release art, from Wikipedia and the LaunchBox Games Database; each cover belongs to its publisher.</span>
+  </footer>
+</div>
+<script>
+  const filters = document.querySelector(".platforms");
+  const cards = document.querySelectorAll(".game");
+  const q = document.getElementById("q");
+  const hits = document.getElementById("hits");
+  const empty = document.getElementById("empty");
+  let platform = filters.querySelector("input:checked").value;
+  const apply = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach(c => {
+      const ok = (platform === "all" || c.dataset.platform === platform) && words.every(w => c.dataset.text.includes(w));
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    hits.textContent = words.length ? `${shown} of ${cards.length}` : "";
+    empty.classList.toggle("on", shown === 0);
+  };
+  filters.addEventListener("change", e => { platform = e.target.value; apply(); });
+  q.addEventListener("input", apply);
+  document.getElementById("clear").addEventListener("click", () => { q.value = ""; apply(); q.focus(); });
+
+  const now = document.getElementById("now");
+  let current = null;
+  const pick = () => {
+    if (!cards.length) return;
+    let next;
+    do { next = cards[Math.floor(Math.random() * cards.length)]; } while (next === current && cards.length > 1);
+    current = next;
+    document.getElementById("now-art").replaceChildren(next.querySelector("svg").cloneNode(true));
+    document.getElementById("now-title").textContent = next.dataset.title;
+    document.getElementById("now-meta").textContent = `${next.dataset.label} · ${next.dataset.year} · ${next.dataset.format}`;
+    now.hidden = false;
+  };
+  pick();
+  setInterval(pick, 180000);
+  now.addEventListener("click", pick);
+</script>
+</body>
+</html>

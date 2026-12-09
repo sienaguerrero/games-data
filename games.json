@@ -1,0 +1,673 @@
+{
+  "generated": "2026-12-09T06:50:01Z",
+  "counts": {
+    "total": 72,
+    "physical": 17,
+    "digital": 55,
+    "platforms": {
+      "gb": 3,
+      "gbc": 8,
+      "n64": 1,
+      "gba": 45,
+      "gamecube": 1,
+      "xbox": 2,
+      "xbox360": 12
+    }
+  },
+  "games": [
+    {
+      "id": "assassins-creed-xbox360",
+      "title": "Assassin's Creed",
+      "platform": "xbox360",
+      "year": 2007,
+      "format": "physical",
+      "cover": "covers/assassins-creed-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "assassins-creed-ii-xbox360",
+      "title": "Assassin's Creed II",
+      "platform": "xbox360",
+      "year": 2009,
+      "format": "physical",
+      "cover": "covers/assassins-creed-ii-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "assassins-creed-iii-xbox360",
+      "title": "Assassin's Creed III",
+      "platform": "xbox360",
+      "year": 2012,
+      "format": "physical",
+      "cover": "covers/assassins-creed-iii-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "assassins-creed-brotherhood-xbox360",
+      "title": "Assassin's Creed: Brotherhood",
+      "platform": "xbox360",
+      "year": 2010,
+      "format": "physical",
+      "cover": "covers/assassins-creed-brotherhood-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "assassins-creed-revelations-xbox360",
+      "title": "Assassin's Creed: Revelations",
+      "platform": "xbox360",
+      "year": 2011,
+      "format": "physical",
+      "cover": "covers/assassins-creed-revelations-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "bioshock-xbox360",
+      "title": "BioShock",
+      "platform": "xbox360",
+      "year": 2007,
+      "format": "physical",
+      "cover": "covers/bioshock-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "bioshock-2-xbox360",
+      "title": "BioShock 2",
+      "platform": "xbox360",
+      "year": 2010,
+      "format": "physical",
+      "cover": "covers/bioshock-2-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "bioshock-infinite-xbox360",
+      "title": "BioShock Infinite",
+      "platform": "xbox360",
+      "year": 2013,
+      "format": "physical",
+      "cover": "covers/bioshock-infinite-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "crash-bandicoot-fusion-gba-digital",
+      "title": "Crash Bandicoot Fusion",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/crash-bandicoot-fusion-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "digimon-battle-spirit-gba-digital",
+      "title": "Digimon Battle Spirit",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/digimon-battle-spirit-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "dogz-gba-digital",
+      "title": "Dogz",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/dogz-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "dogz-2-gba-digital",
+      "title": "Dogz 2",
+      "platform": "gba",
+      "year": 2007,
+      "format": "digital",
+      "cover": "covers/dogz-2-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "final-fantasy-vi-advance-gba-digital",
+      "title": "Final Fantasy VI Advance",
+      "platform": "gba",
+      "year": 2006,
+      "format": "digital",
+      "cover": "covers/final-fantasy-vi-advance-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "finding-nemo-gba-digital",
+      "title": "Finding Nemo",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/finding-nemo-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "halo-2-xbox",
+      "title": "Halo 2",
+      "platform": "xbox",
+      "year": 2004,
+      "format": "physical",
+      "cover": "covers/halo-2-xbox.jpg",
+      "platform_label": "Xbox"
+    },
+    {
+      "id": "halo-3-xbox360",
+      "title": "Halo 3",
+      "platform": "xbox360",
+      "year": 2007,
+      "format": "physical",
+      "cover": "covers/halo-3-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "halo-3-odst-xbox360",
+      "title": "Halo 3: ODST",
+      "platform": "xbox360",
+      "year": 2009,
+      "format": "physical",
+      "cover": "covers/halo-3-odst-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "halo-4-xbox360",
+      "title": "Halo 4",
+      "platform": "xbox360",
+      "year": 2012,
+      "format": "physical",
+      "cover": "covers/halo-4-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "halo-combat-evolved-xbox",
+      "title": "Halo: Combat Evolved",
+      "platform": "xbox",
+      "year": 2001,
+      "format": "physical",
+      "cover": "covers/halo-combat-evolved-xbox.jpg",
+      "platform_label": "Xbox"
+    },
+    {
+      "id": "halo-reach-xbox360",
+      "title": "Halo: Reach",
+      "platform": "xbox360",
+      "year": 2010,
+      "format": "physical",
+      "cover": "covers/halo-reach-xbox360.jpg",
+      "platform_label": "Xbox 360"
+    },
+    {
+      "id": "hamtaro-ham-ham-heartbreak-gba-digital",
+      "title": "Hamtaro: Ham-Ham Heartbreak",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/hamtaro-ham-ham-heartbreak-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "hamtaro-rainbow-rescue-gba-digital",
+      "title": "Hamtaro: Rainbow Rescue",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/hamtaro-rainbow-rescue-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "harvest-moon-2-gbc-gbc-digital",
+      "title": "Harvest Moon 2 GBC",
+      "platform": "gbc",
+      "year": 1999,
+      "format": "digital",
+      "cover": "covers/harvest-moon-2-gbc-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "harvest-moon-gbc-gbc-digital",
+      "title": "Harvest Moon GBC",
+      "platform": "gbc",
+      "year": 1999,
+      "format": "digital",
+      "cover": "covers/harvest-moon-gbc-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "harvest-moon-friends-of-mineral-town-gba-digital",
+      "title": "Harvest Moon: Friends of Mineral Town",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/harvest-moon-friends-of-mineral-town-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "harvest-moon-more-friends-of-mineral-town-gba-digital",
+      "title": "Harvest Moon: More Friends of Mineral Town",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/harvest-moon-more-friends-of-mineral-town-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "kim-possible-revenge-of-monkey-fist-gba-digital",
+      "title": "Kim Possible: Revenge of Monkey Fist",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/kim-possible-revenge-of-monkey-fist-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "kingdom-hearts-chain-of-memories-gba-digital",
+      "title": "Kingdom Hearts: Chain of Memories",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/kingdom-hearts-chain-of-memories-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "the-legend-of-spyro-a-new-beginning-gba-digital",
+      "title": "The Legend of Spyro: A New Beginning",
+      "platform": "gba",
+      "year": 2006,
+      "format": "digital",
+      "cover": "covers/the-legend-of-spyro-a-new-beginning-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "the-legend-of-zelda-a-link-to-the-past-and-four-swords-gba-digital",
+      "title": "The Legend of Zelda: A Link to the Past & Four Swords",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/the-legend-of-zelda-a-link-to-the-past-and-four-swords-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "the-legend-of-zelda-the-minish-cap-gba-digital",
+      "title": "The Legend of Zelda: The Minish Cap",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/the-legend-of-zelda-the-minish-cap-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "lilo-and-stitch-2-gba-digital",
+      "title": "Lilo & Stitch 2",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/lilo-and-stitch-2-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "love-hina-advance-shukufuku-no-kane-wa-harukana-gba-digital",
+      "title": "Love Hina Advance: Shukufuku no Kane wa Harukana",
+      "platform": "gba",
+      "year": 2001,
+      "format": "digital",
+      "cover": null,
+      "platform_label": "GBA"
+    },
+    {
+      "id": "mary-kate-and-ashley-get-a-clue-gbc-digital",
+      "title": "Mary-Kate and Ashley: Get a Clue!",
+      "platform": "gbc",
+      "year": 2000,
+      "format": "digital",
+      "cover": "covers/mary-kate-and-ashley-get-a-clue-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "medal-of-honor-underground-gba-digital",
+      "title": "Medal of Honor: Underground",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/medal-of-honor-underground-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "microsoft-the-best-of-entertainment-pack-gbc-digital",
+      "title": "Microsoft: The Best of Entertainment Pack",
+      "platform": "gbc",
+      "year": 2001,
+      "format": "digital",
+      "cover": "covers/microsoft-the-best-of-entertainment-pack-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "motogp-gba-digital",
+      "title": "MotoGP",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/motogp-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "namco-museum-50th-anniversary-gba-digital",
+      "title": "Namco Museum: 50th Anniversary",
+      "platform": "gba",
+      "year": 2005,
+      "format": "digital",
+      "cover": "covers/namco-museum-50th-anniversary-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "nancy-drew-message-in-a-haunted-mansion-gba-digital",
+      "title": "Nancy Drew: Message in a Haunted Mansion",
+      "platform": "gba",
+      "year": 2001,
+      "format": "digital",
+      "cover": "covers/nancy-drew-message-in-a-haunted-mansion-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pac-man-world-2-gba-digital",
+      "title": "Pac-Man World 2",
+      "platform": "gba",
+      "year": 2005,
+      "format": "digital",
+      "cover": "covers/pac-man-world-2-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-blue-gb-digital",
+      "title": "Pokémon Blue",
+      "platform": "gb",
+      "year": 1996,
+      "format": "digital",
+      "cover": "covers/pokemon-blue-gb-digital.jpg",
+      "platform_label": "Game Boy"
+    },
+    {
+      "id": "pokemon-crystal-gbc-digital",
+      "title": "Pokémon Crystal",
+      "platform": "gbc",
+      "year": 2000,
+      "format": "digital",
+      "cover": "covers/pokemon-crystal-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "pokemon-emerald-gba-digital",
+      "title": "Pokémon Emerald",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/pokemon-emerald-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-firered-gba-digital",
+      "title": "Pokémon FireRed",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/pokemon-firered-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-gold-gbc-digital",
+      "title": "Pokémon Gold",
+      "platform": "gbc",
+      "year": 1999,
+      "format": "digital",
+      "cover": "covers/pokemon-gold-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "pokemon-leafgreen-gba-digital",
+      "title": "Pokémon LeafGreen",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/pokemon-leafgreen-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-mystery-dungeon-red-rescue-team-gba-digital",
+      "title": "Pokémon Mystery Dungeon: Red Rescue Team",
+      "platform": "gba",
+      "year": 2005,
+      "format": "digital",
+      "cover": "covers/pokemon-mystery-dungeon-red-rescue-team-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-red-gb-digital",
+      "title": "Pokémon Red",
+      "platform": "gb",
+      "year": 1996,
+      "format": "digital",
+      "cover": "covers/pokemon-red-gb-digital.jpg",
+      "platform_label": "Game Boy"
+    },
+    {
+      "id": "pokemon-ruby-gba-digital",
+      "title": "Pokémon Ruby",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/pokemon-ruby-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-sapphire-gba-digital",
+      "title": "Pokémon Sapphire",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/pokemon-sapphire-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "pokemon-silver-gbc-digital",
+      "title": "Pokémon Silver",
+      "platform": "gbc",
+      "year": 1999,
+      "format": "digital",
+      "cover": "covers/pokemon-silver-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "pokemon-yellow-gb-digital",
+      "title": "Pokémon Yellow",
+      "platform": "gb",
+      "year": 1998,
+      "format": "digital",
+      "cover": "covers/pokemon-yellow-gb-digital.jpg",
+      "platform_label": "Game Boy"
+    },
+    {
+      "id": "rugrats-go-wild-gba-digital",
+      "title": "Rugrats Go Wild",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/rugrats-go-wild-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "the-sims-bustin-out-gba-digital",
+      "title": "The Sims Bustin' Out",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/the-sims-bustin-out-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spongebob-squarepants-battle-for-bikini-bottom-gba-digital",
+      "title": "SpongeBob SquarePants: Battle for Bikini Bottom",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/spongebob-squarepants-battle-for-bikini-bottom-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spyro-2-season-of-flame-gba-digital",
+      "title": "Spyro 2: Season of Flame",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/spyro-2-season-of-flame-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spyro-adventure-gba-digital",
+      "title": "Spyro Adventure",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "variant": "Europe",
+      "cover": "covers/spyro-adventure-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spyro-fusion-gba-digital",
+      "title": "Spyro Fusion",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "variant": "Europe",
+      "cover": "covers/spyro-fusion-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spyro-orange-the-cortex-conspiracy-gba-digital",
+      "title": "Spyro Orange: The Cortex Conspiracy",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "variant": "US",
+      "cover": "covers/spyro-orange-the-cortex-conspiracy-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spyro-attack-of-the-rhynocs-gba-digital",
+      "title": "Spyro: Attack of the Rhynocs",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "variant": "US",
+      "cover": "covers/spyro-attack-of-the-rhynocs-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "spyro-season-of-ice-gba-digital",
+      "title": "Spyro: Season of Ice",
+      "platform": "gba",
+      "year": 2001,
+      "format": "digital",
+      "cover": "covers/spyro-season-of-ice-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "super-mario-64-n64",
+      "title": "Super Mario 64",
+      "platform": "n64",
+      "year": 1996,
+      "format": "physical",
+      "cover": "covers/super-mario-64-n64.jpg",
+      "platform_label": "N64"
+    },
+    {
+      "id": "super-mario-advance-2-super-mario-world-gba-digital",
+      "title": "Super Mario Advance 2: Super Mario World",
+      "platform": "gba",
+      "year": 2001,
+      "format": "digital",
+      "cover": "covers/super-mario-advance-2-super-mario-world-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "super-mario-advance-3-yoshis-island-mario-brothers-gba-digital",
+      "title": "Super Mario Advance 3: Yoshi's Island + Mario Brothers",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "variant": "Japan",
+      "cover": "covers/super-mario-advance-3-yoshis-island-mario-brothers-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "super-mario-advance-4-super-mario-bros-3-gba-digital",
+      "title": "Super Mario Advance 4: Super Mario Bros. 3",
+      "platform": "gba",
+      "year": 2003,
+      "format": "digital",
+      "cover": "covers/super-mario-advance-4-super-mario-bros-3-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "super-mario-sunshine-gamecube",
+      "title": "Super Mario Sunshine",
+      "platform": "gamecube",
+      "year": 2002,
+      "format": "physical",
+      "cover": "covers/super-mario-sunshine-gamecube.jpg",
+      "platform_label": "GameCube"
+    },
+    {
+      "id": "super-monkey-ball-jr-gba-digital",
+      "title": "Super Monkey Ball Jr.",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "cover": "covers/super-monkey-ball-jr-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "toy-story-2-gbc-digital",
+      "title": "Toy Story 2",
+      "platform": "gbc",
+      "year": 1999,
+      "format": "digital",
+      "cover": "covers/toy-story-2-gbc-digital.jpg",
+      "platform_label": "Game Boy Color"
+    },
+    {
+      "id": "wario-land-4-gba-digital",
+      "title": "Wario Land 4",
+      "platform": "gba",
+      "year": 2001,
+      "format": "digital",
+      "cover": "covers/wario-land-4-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "yoshis-island-super-mario-advance-3-gba",
+      "title": "Yoshi's Island: Super Mario Advance 3",
+      "platform": "gba",
+      "year": 2002,
+      "format": "physical",
+      "cover": "covers/yoshis-island-super-mario-advance-3-gba.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "yoshis-island-super-mario-advance-3-gba-digital",
+      "title": "Yoshi's Island: Super Mario Advance 3",
+      "platform": "gba",
+      "year": 2002,
+      "format": "digital",
+      "variant": "US",
+      "cover": "covers/yoshis-island-super-mario-advance-3-gba-digital.jpg",
+      "platform_label": "GBA"
+    },
+    {
+      "id": "yoshis-universal-gravitation-gba-digital",
+      "title": "Yoshi's Universal Gravitation",
+      "platform": "gba",
+      "year": 2004,
+      "format": "digital",
+      "cover": "covers/yoshis-universal-gravitation-gba-digital.jpg",
+      "platform_label": "GBA"
+    }
+  ]
+}
